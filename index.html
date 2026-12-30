@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#102b52">
+    <title>
+      KYHSS Athavanad | Learn, Grow, Shine
+    </title>
+    <style>
+      :root{--navy:#102b52;--blue:#1c4f86;--sky:#eaf5ff;--gold:#f3b640;--ink:#17263b;--muted:#64748b;--white:#fff;--line:#e4ebf3;--green:#16845b;--shadow:0 18px 50px rgba(16,43,82,.12)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:#fff;line-height:1.6}a{color:inherit;text-decoration:none}button{font:inherit}.container{width:min(1160px,92%);margin:auto}
+.topline{background:var(--navy);color:#eaf3ff;font-size:.82rem}.topline .container{display:flex;justify-content:space-between;gap:12px;padding:8px 0;flex-wrap:wrap}
+header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{display:flex;align-items:center;gap:12px;min-width:220px}.crest{height:48px;width:48px;border-radius:15px;background:linear-gradient(145deg,#e9f5ff,#fff);border:1px solid #cbdced;display:grid;place-items:center;color:var(--navy);font-size:1.45rem}.brand strong{display:block;color:var(--navy);font-size:1rem;line-height:1.15}.brand small{display:block;color:var(--muted);font-size:.7rem;margin-top:4px}.links{display:flex;align-items:center;gap:22px;font-size:.88rem;font-weight:650;color:#33445c}.links a:hover{color:#1769aa}.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;padding:12px 19px;background:var(--gold);color:#17263b;font-weight:800;cursor:pointer;box-shadow:0 8px 20px rgba(243,182,64,.22);transition:.2s}.btn.dark{background:var(--navy);color:white;box-shadow:none}.btn.light{background:white;color:var(--navy)}.menu{display:none;background:#f0f5fa;border:0;border-radius:12px;padding:10px;color:var(--navy);font-size:1.2rem;cursor:pointer}
+
+/* Portal Login & Action Group */
+.nav-actions{display:flex;align-items:center;gap:10px}
+.btn.portal{background:linear-gradient(135deg,#0f294d,#1e4f86);border:1px solid rgba(255,255,255,.15);color:#fff;box-shadow:0 8px 20px rgba(16,43,82,.18);padding:10px 18px;letter-spacing:.01em;white-space:nowrap}
+.btn.portal:hover{background:linear-gradient(135deg,#153766,#245e9f);transform:translateY(-2px);box-shadow:0 12px 24px rgba(16,43,82,.26)}
+.btn.portal:active{transform:translateY(0)}
+.mobile-login{display:none;background:linear-gradient(135deg,#0f294d,#1e4f86);color:#fff;border:0;border-radius:999px;padding:9px 14px;font-size:.82rem;font-weight:750;cursor:pointer;box-shadow:0 6px 16px rgba(16,43,82,.18);white-space:nowrap;align-items:center;gap:6px}
+.mobile-controls{display:none;align-items:center;gap:8px}
+.mobile-only-actions{display:none;width:100%;flex-direction:column;gap:10px;padding-top:12px;border-top:1px solid var(--line)}
+
+/* Login Redirect Modal */
+.modal-backdrop{position:fixed;inset:0;background:rgba(9,31,62,.65);backdrop-filter:blur(4px);display:none;place-items:center;z-index:100;padding:16px}
+.modal-backdrop.show{display:grid}
+.modal-box{background:#fff;border-radius:22px;width:min(440px,100%);padding:28px;box-shadow:0 24px 60px rgba(9,31,62,.28);position:relative}
+.modal-close{position:absolute;top:16px;right:16px;border:0;background:#f1f5f9;width:34px;height:34px;border-radius:50%;cursor:pointer;font-weight:800;color:var(--navy)}
+.portal-list{display:grid;gap:10px;margin-top:18px}
+.portal-item{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:#f8fbff;transition:.2s;cursor:pointer}
+.portal-item:hover{border-color:var(--blue);background:#eaf5ff;transform:translateY(-2px)}
+.portal-item strong{display:block;color:var(--navy);font-size:.95rem}
+.portal-item small{color:var(--muted);font-size:.78rem}
+
+/* Floating WhatsApp Button */
+.wa-float{position:fixed;right:20px;bottom:20px;z-index:50;background:#16a34a;color:#fff;width:52px;height:52px;padding:0;border-radius:50%;box-shadow:0 12px 28px rgba(22,163,74,.35);display:flex;align-items:center;justify-content:center;transition:.2s}
+.wa-float svg{width:28px;height:28px;fill:currentColor}
+.wa-float:hover{background:#15803d;transform:translateY(-2px)}
+
+.hero{position:relative;overflow:hidden;background:url('https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=2000&q=85') center/cover;color:white;min-height:620px;display:flex;align-items:center}.hero:after{content:"";position:absolute;width:520px;height:520px;border:1px solid rgba(255,255,255,.15);border-radius:50%;right:-130px;bottom:-260px;box-shadow:0 0 0 50px rgba(255,255,255,.035),0 0 0 100px rgba(255,255,255,.025)}.hero-content{position:relative;z-index:1;max-width:690px;padding:88px 0}.eyebrow{display:inline-flex;align-items:center;gap:8px;color:#ffe1a0;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);padding:7px 13px;border-radius:99px;font-size:.78rem;font-weight:750;letter-spacing:.04em}.hero h1{font-size:clamp(2.6rem,6vw,5.3rem);line-height:1.02;letter-spacing:-.055em;margin:23px 0 18px}.hero h1 span{color:#ffd477}.hero p{max-width:570px;color:#e3edf8;font-size:1.08rem}.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}.hero-note{font-size:.8rem;color:#d0dfef;margin-top:26px}.quick{position:relative;margin-top:-42px;z-index:3}.quick-grid{display:grid;grid-template-columns:repeat(4,1fr);background:white;border-radius:20px;box-shadow:var(--shadow);overflow:hidden;border:1px solid var(--line)}.quick a{padding:23px 20px;display:flex;align-items:center;gap:13px;border-right:1px solid var(--line)}.quick a:last-child{border:0}.quick .ico{height:42px;width:42px;border-radius:13px;background:var(--sky);display:grid;place-items:center;font-size:1.2rem}.quick strong{display:block;font-size:.9rem;color:var(--navy)}.quick small{color:var(--muted);font-size:.75rem}
+section{padding:88px 0}.section-head{max-width:690px;margin-bottom:36px}.kicker{color:#1d73a9;text-transform:uppercase;letter-spacing:.13em;font-size:.73rem;font-weight:850}.section-head h2{font-size:clamp(2rem,4vw,3.1rem);line-height:1.12;letter-spacing:-.04em;color:var(--navy);margin:10px 0}.section-head p{color:var(--muted);margin:0}.intro{display:grid;grid-template-columns:1fr 1fr;gap:58px;align-items:center}.photo{min-height:400px;border-radius:26px;background:url('https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?auto=format&fit=crop&w=1100&q=85') center/cover;position:relative;box-shadow:var(--shadow)}.photo-badge{position:absolute;left:-18px;bottom:25px;background:white;border-radius:17px;padding:17px 20px;box-shadow:var(--shadow);max-width:220px}.photo-badge b{display:block;color:var(--navy);font-size:1.25rem}.photo-badge small{color:var(--muted)}.intro-copy h2{font-size:2.6rem;line-height:1.12;color:var(--navy);letter-spacing:-.04em;margin:10px 0 18px}.intro-copy p{color:var(--muted)}.values{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0}.pill{border:1px solid #d9e7f2;border-radius:99px;padding:8px 12px;color:#285475;font-size:.8rem;font-weight:700;background:#f7fbff}
+.stats{background:var(--navy);color:white;padding:46px 0}.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;text-align:center}.stat strong{font-size:2.4rem;display:block;color:#ffd477;line-height:1.1}.stat span{font-size:.84rem;color:#d7e5f5}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.card{border:1px solid var(--line);border-radius:20px;overflow:hidden;background:white;transition:.25s;box-shadow:0 8px 25px rgba(16,43,82,.045)}.card:hover{transform:translateY(-5px);box-shadow:var(--shadow)}.card-img{height:190px;background-size:cover;background-position:center}.card-body{padding:22px}.card h3{margin:0 0 8px;color:var(--navy);font-size:1.15rem}.card p{margin:0;color:var(--muted);font-size:.9rem}.tag{display:inline-block;color:#17669b;background:#eaf5ff;border-radius:99px;padding:5px 9px;font-size:.68rem;font-weight:800;margin-bottom:12px}
+.soft{background:#f5f9fd}.achievement{display:flex;gap:15px;align-items:flex-start;padding:19px;border:1px solid var(--line);background:white;border-radius:16px}.medal{height:43px;min-width:43px;border-radius:14px;background:#fff4d9;display:grid;place-items:center;font-size:1.2rem}.achievement b{display:block;color:var(--navy)}.achievement p{margin:3px 0 0;color:var(--muted);font-size:.85rem}
+.feature{display:grid;grid-template-columns:1.05fr .95fr;gap:42px;align-items:center}.feature-image{height:390px;border-radius:24px;background:url('https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1100&q=85') center/cover}.feature-list{display:grid;gap:13px;margin-top:22px}.feature-list div{display:flex;gap:12px;align-items:center;color:#34465d;font-weight:650}.check{color:var(--green);font-weight:900}
+.gallery{display:grid;grid-template-columns:1.2fr 1fr 1fr;grid-template-rows:180px 180px;gap:14px}.gallery div{border-radius:17px;background-size:cover;background-position:center}.gallery div:first-child{grid-row:span 2;background-image:url('https://images.unsplash.com/photo-1529390079861-591de354faf5?auto=format&fit=crop&w=900&q=85')}.gallery div:nth-child(2){background-image:url('https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format&fit=crop&w=800&q=85')}.gallery div:nth-child(3){background-image:url('https://images.unsplash.com/photo-1577896851231-70ef18881754?auto=format&fit=crop&w=800&q=85')}.gallery div:nth-child(4){background-image:url('https://images.unsplash.com/photo-1560785496-3c9d27877182?auto=format&fit=crop&w=800&q=85')}.gallery div:nth-child(5){background-image:url('https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=800&q=85')}
+.admission{background:linear-gradient(115deg,#102b52,#1d5a88);color:white;border-radius:28px;padding:48px;display:grid;grid-template-columns:1fr auto;gap:25px;align-items:center}.admission h2{font-size:2.4rem;line-height:1.12;margin:8px 0}.admission p{color:#d9e7f5;max-width:620px}.faq{max-width:820px}.faq details{padding:18px 0;border-bottom:1px solid var(--line)}.faq summary{font-weight:750;color:var(--navy);cursor:pointer}.faq p{color:var(--muted);margin-bottom:0}
+footer{background:#0b203d;color:#d8e5f2;padding:55px 0 22px}.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px}.footer-grid h3{color:white}.footer-grid p,.footer-grid a{color:#b8c9dc;font-size:.88rem}.footer-links{display:grid;gap:8px}.copyright{border-top:1px solid rgba(255,255,255,.14);margin-top:35px;padding-top:18px;color:#91a8c2;font-size:.78rem;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.demo{display:inline-block;background:#fff3d5;color:#80540a;padding:4px 8px;border-radius:6px;font-size:.68rem;font-weight:850;vertical-align:middle}.notice{font-size:.78rem;color:#7c5a19;background:#fff8e8;border:1px solid #f2dfb2;padding:12px 15px;border-radius:12px;margin-top:18px}
+@media(max-width:900px){.links{display:none;position:absolute;top:76px;left:0;right:0;background:white;padding:18px 4%;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start}.links.open{display:flex}.menu{display:block}.nav-actions{display:none}.mobile-controls{display:flex}.mobile-login{display:inline-flex}.mobile-only-actions{display:flex}.quick-grid{grid-template-columns:1fr 1fr}.quick a:nth-child(2){border-right:0}.quick a:nth-child(-n+2){border-bottom:1px solid var(--line)}.intro,.feature{grid-template-columns:1fr;gap:30px}.photo{min-height:330px}.cards{grid-template-columns:1fr 1fr}.admission{grid-template-columns:1fr}.footer-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.topline .container{font-size:.72rem}.nav{height:68px}.brand{min-width:0}.brand strong{font-size:.86rem}.brand small{font-size:.62rem}.crest{width:42px;height:42px}.links{top:68px}.hero{min-height:570px}.hero-content{padding:70px 0}.hero h1{font-size:3.1rem}.hero p{font-size:.96rem}.quick{margin-top:-25px}.quick a{padding:16px 12px;gap:9px}.quick .ico{width:35px;height:35px}.quick strong{font-size:.78rem}.quick small{font-size:.68rem}section{padding:65px 0}.intro-copy h2{font-size:2.1rem}.stats-grid{grid-template-columns:1fr 1fr;row-gap:28px}.stat strong{font-size:2rem}.cards{grid-template-columns:1fr}.card-img{height:205px}.gallery{grid-template-columns:1fr 1fr;grid-template-rows:150px 150px 150px}.gallery div:first-child{grid-row:span 2}.gallery div:last-child{display:none}.admission{padding:30px 24px}.admission h2{font-size:2rem}.footer-grid{grid-template-columns:1fr}.copyright{font-size:.72rem}.wa-float{right:14px;bottom:14px;width:48px;height:48px;padding:0}.wa-float svg{width:25px;height:25px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+.hero{background:url('https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=2000&q=85') center/cover}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg, rgba(9,31,62,0.96) 0%, rgba(9,31,62,0.85) 45%, rgba(9,31,62,0) 70%);z-index:0;pointer-events:none}
+@media(max-width:900px){.hero:before{background:linear-gradient(180deg, rgba(9,31,62,0.92) 0%, rgba(9,31,62,0.72) 100%)}}
+    </style>
+  </head>
+  <body>
+    <div class="topline">
+      <div class="container">
+        <span>
+          📍 KYHSS Athavanad, Kattilangadi · School Code 19094
+        </span>
+        <span>
+          ☎ 94475 70250 &nbsp; | &nbsp; 0494-2570250
+        </span>
+      </div>
+    </div>
+    <header>
+      <div class="container nav">
+        <a class="brand" href="#home" aria-label="KYHSS Athavanad home">
+          <div class="crest">
+            <img src="https://lh3.googleusercontent.com/d/13wrIr52NDalAS1qM6ewWF69ZpR7erYJF=s200" alt="KYHSS Crest" style="width:100%;height:100%;object-fit:contain;border-radius:12px;">
+          </div>
+          <div>
+            <strong>
+              KYHSS ATHAVANAD
+            </strong>
+            <small>
+              Yatheemkhana Higher Secondary School · Code 19094
+            </small>
+          </div>
+        </a>
+        <nav class="links" id="navlinks">
+          <a href="#about">
+            About
+          </a>
+          <a href="#programmes">
+            Programmes
+          </a>
+          <a href="#achievements">
+            Achievements
+          </a>
+          <a href="#facilities">
+            Facilities
+          </a>
+          <a href="#gallery">
+            Gallery
+          </a>
+          <a href="#admission">
+            Admissions
+          </a>
+          <a href="#contact">
+            Contact
+          </a>
+          <div class="mobile-only-actions">
+            <button type="button" class="btn portal" data-open-login>
+              🔐 Portal Login
+            </button>
+            <a class="btn" href="#admission">
+              Admission
+            </a>
+          </div>
+        </nav>
+        <div class="nav-actions">
+          <button type="button" class="btn portal" data-open-login>
+            🔐 Portal Login
+          </button>
+          <a class="btn" href="#admission">
+            Admission
+          </a>
+        </div>
+        <div class="mobile-controls">
+          <button type="button" class="mobile-login" data-open-login>
+            🔐 Login
+          </button>
+          <button class="menu" id="menuBtn" aria-label="Toggle menu">
+            ☰
+          </button>
+        </div>
+      </div>
+    </header>
+    <!-- Direct Portal Login Modal -->
+    <div class="modal-backdrop" id="loginModal" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+      <div class="modal-box">
+        <button type="button" class="modal-close" id="closeLogin" aria-label="Close">
+          ✕
+        </button>
+        <span class="kicker">
+          KYHSS DIGITAL CAMPUS
+        </span>
+        <h3 id="loginTitle" style="margin:6px 0;color:var(--navy);font-size:1.45rem">
+          Select Portal to Login
+        </h3>
+        <p style="margin:0;color:var(--muted);font-size:.88rem">
+          You will be redirected directly to the official KYHSS web portal.
+        </p>
+        <div class="portal-list">
+          <a class="portal-item" id="linkSchoolPortal" href="#" target="_blank" rel="noopener">
+            <div>
+              <strong>
+                🏫 School Management Portal
+              </strong>
+              <small>
+                Admin, Staff, Fee &amp; Student Records
+              </small>
+            </div>
+            <span>
+              →
+            </span>
+          </a>
+          <a class="portal-item" id="linkCodeQuest" href="#" target="_blank" rel="noopener">
+            <div>
+              <strong>
+                🤖 AI &amp; Robotics / CodeQuest Studio
+              </strong>
+              <small>
+                Student Learning &amp; Lab Sessions
+              </small>
+            </div>
+            <span>
+              →
+            </span>
+          </a>
+          <a class="portal-item" id="linkExamPortal" href="#" target="_blank" rel="noopener">
+            <div>
+              <strong>
+                📊 Assessments &amp; Results
+              </strong>
+              <small>
+                Online Quizzes &amp; Exam Reports
+              </small>
+            </div>
+            <span>
+              →
+            </span>
+          </a>
+        </div>
+      </div>
+    </div>
+    <!-- WhatsApp Quick Enquiry -->
+    <a class="wa-float" href="https://wa.me/919447570250?text=Hello%20KYHSS%20Athavanad%2C%20I%20would%20like%20to%20enquire%20about%20admissions." target="_blank" rel="noopener" aria-label="WhatsApp enquiry" title="WhatsApp enquiry">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M20.52 3.48A11.86 11.86 0 0 0 12.07 0C5.52 0 .19 5.33.19 11.88c0 2.1.55 4.15 1.6 5.96L.11 24l6.3-1.65a11.87 11.87 0 0 0 5.66 1.44h.01c6.55 0 11.88-5.33 11.88-11.88 0-3.18-1.24-6.17-3.44-8.43ZM12.08 21.8h-.01a9.88 9.88 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.23-.37a9.88 9.88 0 0 1-1.52-5.29C2.19 6.43 6.62 2 12.08 2c2.64 0 5.12 1.03 6.98 2.9a9.82 9.82 0 0 1 2.9 6.99c0 5.46-4.43 9.91-9.88 9.91Zm5.43-7.42c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.47-1.74-1.64-2.03-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.49s1.07 2.89 1.22 3.09c.15.2 2.1 3.21 5.1 4.5.71.31 1.27.49 1.7.63.72.23 1.38.2 1.9.12.58-.09 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.08-.12-.27-.2-.57-.35Z"/>
+      </svg>
+    </a>
+    <main>
+      <section class="hero" id="home">
+        <div class="container">
+          <div class="hero-content">
+            <span class="eyebrow">
+              ✦ SHAPING MINDS, NURTURING SOULS
+            </span>
+            <h1>
+              Every child has a spark.
+              <span>
+                We help it shine.
+              </span>
+            </h1>
+            <p>
+              A place to learn with curiosity, grow with values, discover talents and prepare for tomorrow — together.
+            </p>
+            <div class="hero-actions">
+              <a class="btn" href="#about">
+                Discover our school ↓
+              </a>
+              <a class="btn light" href="#admission">
+                Explore admissions
+              </a>
+            </div>
+            <div class="hero-note">
+              KYHSS Athavanad · Kattilangadi · Yatheemkhana Higher Secondary School
+            </div>
+          </div>
+        </div>
+      </section>
+      <div class="container quick">
+        <div class="quick-grid">
+          <a href="#admission">
+            <span class="ico">
+              📝
+            </span>
+            <span>
+              <strong>
+                Admissions
+              </strong>
+              <small>
+                Start your enquiry
+              </small>
+            </span>
+          </a>
+          <a href="#programmes">
+            <span class="ico">
+              🌱
+            </span>
+            <span>
+              <strong>
+                Student Life
+              </strong>
+              <small>
+                Explore opportunities
+              </small>
+            </span>
+          </a>
+          <a href="#achievements">
+            <span class="ico">
+              🏆
+            </span>
+            <span>
+              <strong>
+                Achievements
+              </strong>
+              <small>
+                Celebrate success
+              </small>
+            </span>
+          </a>
+          <a href="#contact">
+            <span class="ico">
+              📍
+            </span>
+            <span>
+              <strong>
+                Find Us
+              </strong>
+              <small>
+                Contact the school
+              </small>
+            </span>
+          </a>
+        </div>
+      </div>
+      <section id="about">
+        <div class="container intro">
+          <div class="photo">
+            <div class="photo-badge">
+              <b>
+                Learn. Grow. Shine.
+              </b>
+              <small>
+                A demo message for the school introduction
+              </small>
+            </div>
+          </div>
+          <div class="intro-copy">
+            <span class="kicker">
+              WELCOME TO KYHSS
+            </span>
+            <h2>
+              Education that nurtures the whole child.
+            </h2>
+            <p>
+              At KYHSS Athavanad, we aim to create a supportive learning environment where children build knowledge, confidence, creativity and strong values. Our school community brings students, parents and teachers together in the journey of learning.
+            </p>
+            <div class="values">
+              <span class="pill">
+                Knowledge
+              </span>
+              <span class="pill">
+                Values
+              </span>
+              <span class="pill">
+                Creativity
+              </span>
+              <span class="pill">
+                Confidence
+              </span>
+              <span class="pill">
+                Community
+              </span>
+            </div>
+            <a class="btn dark" href="#programmes">
+              Explore our approach →
+            </a>
+            <div class="notice">
+              DEMO TEXT: Principal's message, school history, vision and mission will be added after confirmation by the school.
+            </div>
+          </div>
+        </div>
+      </section>
+      <div class="stats">
+        <div class="container stats-grid">
+          <div class="stat">
+            <strong>
+              01
+            </strong>
+            <span>
+              Learning with purpose
+            </span>
+          </div>
+          <div class="stat">
+            <strong>
+              02
+            </strong>
+            <span>
+              Strong values
+            </span>
+          </div>
+          <div class="stat">
+            <strong>
+              03
+            </strong>
+            <span>
+              Creative opportunities
+            </span>
+          </div>
+          <div class="stat">
+            <strong>
+              ∞
+            </strong>
+            <span>
+              Potential to discover
+            </span>
+          </div>
+        </div>
+      </div>
+      <section class="soft" id="programmes">
+        <div class="container">
+          <div class="section-head">
+            <span class="kicker">
+              LEARNING BEYOND TEXTBOOKS
+            </span>
+            <h2>
+              Experiences that help every talent grow.
+            </h2>
+            <p>
+              Programmes featured in the school brochure, presented here as sample website cards.
+            </p>
+          </div>
+          <div class="cards">
+            <article class="card">
+              <div class="card-img" style="background-image:url('https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?auto=format&fit=crop&w=800&q=80')">
+              </div>
+              <div class="card-body">
+                <span class="tag">
+                  LITERACY &amp; CURIOSITY
+                </span>
+                <h3>
+                  Akshara Nakham – Book Safari
+                </h3>
+                <p>
+                  Encouraging young readers through literary experiences and visits that bring books and authors to life.
+                </p>
+              </div>
+            </article>
+            <article class="card">
+              <div class="card-img" style="background-image:url('https://images.unsplash.com/photo-1547347298-4074fc3086f0?auto=format&fit=crop&w=800&q=80')">
+              </div>
+              <div class="card-body">
+                <span class="tag">
+                  SPORTS &amp; WELLBEING
+                </span>
+                <h3>
+                  Karate Training
+                </h3>
+                <p>
+                  Building discipline, confidence and self-development through structured training.
+                </p>
+              </div>
+            </article>
+            <article class="card">
+              <div class="card-img" style="background-image:url('https://images.unsplash.com/photo-1529390079861-591de354faf5?auto=format&fit=crop&w=800&q=80')">
+              </div>
+              <div class="card-body">
+                <span class="tag">
+                  LEADERSHIP &amp; SERVICE
+                </span>
+                <h3>
+                  Scouts, Guides, Bulbuls &amp; Cubs
+                </h3>
+                <p>
+                  Helping students practise teamwork, service, responsibility and leadership.
+                </p>
+              </div>
+            </article>
+            <article class="card">
+              <div class="card-img" style="background-image:url('https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=800&q=80')">
+              </div>
+              <div class="card-body">
+                <span class="tag">
+                  ARTS &amp; CULTURE
+                </span>
+                <h3>
+                  Kids Fest &amp; Bunnies Club
+                </h3>
+                <p>
+                  Creating joyful opportunities for children to perform, participate and discover their abilities.
+                </p>
+              </div>
+            </article>
+            <article class="card">
+              <div class="card-img" style="background-image:url('https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=800&q=80')">
+              </div>
+              <div class="card-body">
+                <span class="tag">
+                  FUTURE SKILLS
+                </span>
+                <h3>
+                  AI &amp; Robotics
+                </h3>
+                <p>
+                  A next-generation learning initiative introducing students to technology, creativity and innovation.
+                </p>
+              </div>
+            </article>
+            <article class="card">
+              <div class="card-img" style="background-image:url('https://images.unsplash.com/photo-1524177772862-2e4b6b5f4f1a?auto=format&fit=crop&w=800&q=80')">
+              </div>
+              <div class="card-body">
+                <span class="tag">
+                  LANGUAGE DEVELOPMENT
+                </span>
+                <h3>
+                  Communicative English
+                </h3>
+                <p>
+                  Supporting students in developing confidence and practical communication skills.
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+      <section id="achievements">
+        <div class="container">
+          <div class="section-head">
+            <span class="kicker">
+              PRIDE &amp; PROGRESS
+            </span>
+            <h2>
+              Celebrating our students' achievements.
+            </h2>
+            <p>
+              Selected highlights transcribed from the school brochure. Please verify names, event titles and academic year before publication.
+            </p>
+          </div>
+          <div class="cards">
+            <div class="achievement">
+              <span class="medal">
+                🏆
+              </span>
+              <div>
+                <b>
+                  First Runner Up – ASMI Arts Fest
+                </b>
+                <p>
+                  Valanchery Zone, Season 9, 2026–27.
+                </p>
+              </div>
+            </div>
+            <div class="achievement">
+              <span class="medal">
+                🥇
+              </span>
+              <div>
+                <b>
+                  Individual Championship
+                </b>
+                <p>
+                  Mohammed Sinan – as stated in the brochure.
+                </p>
+              </div>
+            </div>
+            <div class="achievement">
+              <span class="medal">
+                🏅
+              </span>
+              <div>
+                <b>
+                  Arabic Competition
+                </b>
+                <p>
+                  First Runner Up – LP + UP + HS Arabic.
+                </p>
+              </div>
+            </div>
+            <div class="achievement">
+              <span class="medal">
+                🎖️
+              </span>
+              <div>
+                <b>
+                  UP General
+                </b>
+                <p>
+                  Second Runner Up – as stated in the brochure.
+                </p>
+              </div>
+            </div>
+            <div class="achievement">
+              <span class="medal">
+                💻
+              </span>
+              <div>
+                <b>
+                  National Digital Fest
+                </b>
+                <p>
+                  Third Place – Heymin Ahammed.
+                </p>
+              </div>
+            </div>
+            <div class="achievement">
+              <span class="medal">
+                📚
+              </span>
+              <div>
+                <b>
+                  Reading &amp; Creative Activities
+                </b>
+                <p>
+                  Student participation and talent development across school programmes.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="soft" id="facilities">
+        <div class="container feature">
+          <div class="feature-image">
+          </div>
+          <div>
+            <span class="kicker">
+              PREPARING FOR TOMORROW
+            </span>
+            <h2 style="font-size:2.5rem;line-height:1.12;color:var(--navy);letter-spacing:-.04em">
+              Spaces and support for every learner.
+            </h2>
+            <p style="color:var(--muted)">
+              The brochure introduces several special initiatives. The website can give each one a dedicated explanation with authentic photographs.
+            </p>
+            <div class="feature-list">
+              <div>
+                <span class="check">
+                  ✓
+                </span>
+                Next-Gen AI &amp; Robotics Lab
+              </div>
+              <div>
+                <span class="check">
+                  ✓
+                </span>
+                Psychological support and aptitude assessment
+              </div>
+              <div>
+                <span class="check">
+                  ✓
+                </span>
+                Communicative English Department
+              </div>
+              <div>
+                <span class="check">
+                  ✓
+                </span>
+                Finishing School initiative
+              </div>
+              <div>
+                <span class="check">
+                  ✓
+                </span>
+                Visual and Audio Studio plans
+              </div>
+            </div>
+            <div class="notice">
+              DEMO NOTE: Confirm which facilities are currently operational and which are proposed or upcoming.
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="gallery">
+        <div class="container">
+          <div class="section-head">
+            <span class="kicker">
+              A GLIMPSE OF SCHOOL LIFE
+            </span>
+            <h2>
+              Learning, friendship and discovery.
+            </h2>
+            <p>
+              Sample stock photographs are used in this prototype. Replace them with school-approved photographs before publishing.
+            </p>
+          </div>
+          <div class="gallery">
+            <div>
+            </div>
+            <div>
+            </div>
+            <div>
+            </div>
+            <div>
+            </div>
+            <div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="soft" id="admission">
+        <div class="container">
+          <div class="admission">
+            <div>
+              <span class="kicker" style="color:#ffd477">
+                YOUR CHILD'S NEXT CHAPTER
+              </span>
+              <h2>
+                Take the first step with KYHSS Athavanad.
+              </h2>
+              <p>
+                Contact the school office to learn about available classes, admission requirements and the application process.
+              </p>
+              <span class="demo">
+                DEMO ADMISSION CTA
+              </span>
+            </div>
+            <div>
+              <a class="btn" href="tel:9447570250">
+                Call 94475 70250
+              </a>
+              <br>
+              <br>
+              <a class="btn light" href="#contact">
+                Enquiry details ↓
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section>
+        <div class="container">
+          <div class="section-head">
+            <span class="kicker">
+              HELP &amp; INFORMATION
+            </span>
+            <h2>
+              Frequently asked questions.
+            </h2>
+            <p>
+              These are temporary sample questions. The office should confirm the final answers.
+            </p>
+          </div>
+          <div class="faq">
+            <details>
+              <summary>
+                Which classes are available for admission?
+              </summary>
+              <p>
+                Please contact the school office for the current class-wise admission availability.
+              </p>
+            </details>
+            <details>
+              <summary>
+                How can parents enquire about admission?
+              </summary>
+              <p>
+                Call the school using the contact number shown on this page or visit the school office.
+              </p>
+            </details>
+            <details>
+              <summary>
+                Where is KYHSS Athavanad located?
+              </summary>
+              <p>
+                KYHSS Athavanad, Kattilangadi, Athavanad, Kerala. A verified map link will be added.
+              </p>
+            </details>
+            <details>
+              <summary>
+                How can I learn about school activities?
+              </summary>
+              <p>
+                Explore the programmes and achievements sections. Official news and event updates can be added here.
+              </p>
+            </details>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer id="contact">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <div class="brand">
+              <div class="crest">
+                <img src="https://lh3.googleusercontent.com/d/13wrIr52NDalAS1qM6ewWF69ZpR7erYJF=s200" alt="KYHSS Crest" style="width:100%;height:100%;object-fit:contain;border-radius:12px;">
+              </div>
+              <div>
+                <strong style="color:white">
+                  KYHSS ATHAVANAD
+                </strong>
+                <small style="color:#b8c9dc">
+                  Yatheemkhana Higher Secondary School
+                </small>
+              </div>
+            </div>
+            <p style="max-width:380px">
+              Shaping minds, nurturing souls. A school community where learning, values and creativity grow together.
+            </p>
+            <span class="demo">
+              DEMO CONTENT – VERIFY BEFORE LAUNCH
+            </span>
+          </div>
+          <div>
+            <h3>
+              Explore
+            </h3>
+            <div class="footer-links">
+              <a href="#about">
+                About the school
+              </a>
+              <a href="#programmes">
+                Programmes
+              </a>
+              <a href="#achievements">
+                Achievements
+              </a>
+              <a href="#facilities">
+                Facilities
+              </a>
+              <a href="#admission">
+                Admissions
+              </a>
+            </div>
+          </div>
+          <div>
+            <h3>
+              Contact the school
+            </h3>
+            <div class="footer-links">
+              <span>
+                📍 KYHSS Athavanad, Kattilangadi
+              </span>
+              <a href="tel:9447570250">
+                ☎ 94475 70250
+              </a>
+              <a href="tel:04942570250">
+                ☎ 0494-2570250
+              </a>
+              <a href="https://kyhssathavanad.in" target="_blank" rel="noopener">
+                🌐 kyhssathavanad.in
+              </a>
+              <span>
+                ✉ Official email – to be added
+              </span>
+            </div>
+          </div>
+        </div>
+        <div class="copyright">
+          <span>
+            ©
+            <span id="year">
+            </span>
+            KYHSS Athavanad. Demo website concept.
+          </span>
+          <span>
+            Built as a content-first landing page prototype.
+          </span>
+        </div>
+      </div>
+    </footer>
+    <script>
+      // Google Drive Image Helper using direct export/thumbnail links
+// Replace the empty strings with your Google Drive file IDs (e.g., '1aBcD...xyz')
+//https://drive.google.com/file/d/1E2dtunAXyzsqnqBgsK_-MNMszUP5lRzu/view?usp=drive_link
+//https://drive.google.com/file/d/1-996mkMCmFrlOdnRzSB9-xBAa-Du1YwC/view?usp=drive_link
+//https://drive.google.com/file/d/1sPKJCbTP7xf2DforRBgVkdkUDVvW57_g/view?usp=drive_link
+//https://drive.google.com/file/d/1EUcrgPY_sd7Utm9JX8PQ63pUKeR_A40v/view?usp=drive_link
+const driveImages = {
+  heroBg: "1sPKJCbTP7xf2DforRBgVkdkUDVvW57_g",          // Hero background image
+  introPhoto: "1OAFpkRbPDv9zvjvA7MMbx5WxZBsa7wJV",      // About section main photo
+  progAkshara: "1-996mkMCmFrlOdnRzSB9-xBAa-Du1YwC",     // Programme: Akshara Nakham
+  progKarate: "1_9eXXGBGr4cW4g3pd5R-eHnEpyGvgSCt",      // Programme: Karate https://drive.google.com/file/d/1_9eXXGBGr4cW4g3pd5R-eHnEpyGvgSCt/view?usp=drive_link
+  progScouts: "1EUcrgPY_sd7Utm9JX8PQ63pUKeR_A40v",      // Programme: Scouts & Guides
+  progKidsFest: "13wrIr52NDalAS1qM6ewWF69ZpR7erYJF",    // Programme: Kids Fest
+  progAiRobot: "1E2dtunAXyzsqnqBgsK_-MNMszUP5lRzu",     // Programme: AI & Robotics
+  progEnglish: "13wrIr52NDalAS1qM6ewWF69ZpR7erYJF",     // Programme: Communicative English
+  featureImg: "13wrIr52NDalAS1qM6ewWF69ZpR7erYJF",      // Facilities feature image
+  gallery1: "1VlQz3100bec5zo_A5q8KdMOoL7_jFB8L",        // Gallery image 1 (large) https://drive.google.com/file/d/1VlQz3100bec5zo_A5q8KdMOoL7_jFB8L/view?usp=drive_link
+  gallery2: "1iogjk0CJygRjCIsSlhQ8slF3jbuBCbM-",        // Gallery image 2 https://drive.google.com/file/d/1iogjk0CJygRjCIsSlhQ8slF3jbuBCbM-/view?usp=drive_link
+  gallery3: "13wrIr52NDalAS1qM6ewWF69ZpR7erYJF",        // Gallery image 3
+  gallery4: "1_9eXXGBGr4cW4g3pd5R-eHnEpyGvgSCt",        // Gallery image 4
+  gallery5: "13wrIr52NDalAS1qM6ewWF69ZpR7erYJF"        // Gallery image 5
+};
+//https://drive.google.com/file/d/1OAFpkRbPDv9zvjvA7MMbx5WxZBsa7wJV/view?usp=drive_link
+//https://drive.google.com/file/d/1OAFpkRbPDv9zvjvA7MMbx5WxZBsa7wJV/view?usp=sharing
+// Helper to generate Google Drive direct image URL from file ID
+function getDriveImageUrl(fileId) {
+  if (!fileId) return '';
+  return `https://lh3.googleusercontent.com/d/${fileId}=s1600`;
+}
+
+function setHeroBackground() {
+  const hero = document.querySelector('.hero');
+  if (!hero) return;
+
+  const fallbackUrl = 'https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=2000&q=85';
+  hero.style.backgroundImage = `url('${fallbackUrl}')`;
+
+  if (!driveImages.heroBg) return;
+  const driveUrl = getDriveImageUrl(driveImages.heroBg);
+  const imageProbe = new Image();
+  imageProbe.onload = () => {
+    hero.style.backgroundImage = `url('${driveUrl}')`;
+  };
+  imageProbe.src = driveUrl;
+}
+
+// Apply dynamic images across all elements if provided
+document.addEventListener('DOMContentLoaded', () => {
+  setHeroBackground();
+  if (driveImages.introPhoto) {
+    const introPhoto = document.querySelector('.intro .photo');
+    if (introPhoto) introPhoto.style.backgroundImage = `url('${getDriveImageUrl(driveImages.introPhoto)}')`;
+  }
+  if (driveImages.featureImg) {
+    const feat = document.querySelector('.feature-image');
+    if (feat) feat.style.backgroundImage = `url('${getDriveImageUrl(driveImages.featureImg)}')`;
+  }
+  
+  // Programmes cards
+  const progKeys = ['progAkshara', 'progKarate', 'progScouts', 'progKidsFest', 'progAiRobot', 'progEnglish'];
+  const cardImgs = document.querySelectorAll('.cards .card-img');
+  progKeys.forEach((key, idx) => {
+    if (driveImages[key] && cardImgs[idx]) {
+      cardImgs[idx].style.backgroundImage = `url('${getDriveImageUrl(driveImages[key])}')`;
+    }
+  });
+
+  // Gallery images
+  const galleryKeys = ['gallery1', 'gallery2', 'gallery3', 'gallery4', 'gallery5'];
+  const galleryDivs = document.querySelectorAll('.gallery div');
+  galleryKeys.forEach((key, idx) => {
+    if (driveImages[key] && galleryDivs[idx]) {
+      galleryDivs[idx].style.backgroundImage = `url('${getDriveImageUrl(driveImages[key])}')`;
+    }
+  });
+});
+    </script>
+    <script>
+      const menuBtn = document.getElementById('menuBtn'), nav = document.getElementById('navlinks');
+menuBtn.addEventListener('click', () => nav.classList.toggle('open'));
+nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => nav.classList.remove('open')));
+document.getElementById('year').textContent = new Date().getFullYear();
+
+// Replace these URLs with your live portal URLs
+const PORTAL_CONFIG = {
+  directRedirect: false, // Set to true to jump directly to schoolPortal without showing the modal
+  schoolPortal: "https://portal.kyhssathavanad.in",
+  codeQuest: "https://lab.kyhssathavanad.in",
+  examPortal: "https://exam.kyhssathavanad.in"
+};
+
+document.getElementById('linkSchoolPortal').href = PORTAL_CONFIG.schoolPortal;
+document.getElementById('linkCodeQuest').href = PORTAL_CONFIG.codeQuest;
+document.getElementById('linkExamPortal').href = PORTAL_CONFIG.examPortal;
+
+const loginModal = document.getElementById('loginModal');
+document.querySelectorAll('[data-open-login]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    nav.classList.remove('open');
+    if (PORTAL_CONFIG.directRedirect) {
+      window.location.href = PORTAL_CONFIG.schoolPortal;
+    } else {
+      loginModal.classList.add('show');
+    }
+  });
+});
+
+document.getElementById('closeLogin').addEventListener('click', () => loginModal.classList.remove('show'));
+loginModal.addEventListener('click', e => {
+  if (e.target === loginModal) loginModal.classList.remove('show');
+});
+    </script>
+  </body>
+</html>
